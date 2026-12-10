@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypotheses admit parallel, antiparallel, and orthogonal vectors as well as both efficiency endpoints.",
+      "clause": "domain",
+      "conclusion": "This domain is preserved in the necessary implication of Eq. (36) for every admissible pair and efficiency.",
+      "definitions": "EuclideanSpace ℝ (Fin 3) carries the same Euclidean norm as the Bloch vectors in Eqs. (18)–(19).",
+      "dependencies": "The target uses Mathlib real scalars and Euclidean spaces for Eq. (18), together with the probability convention of Eq. (13).",
+      "hypotheses": "Separate unit-norm hypotheses constrain both vectors, and the efficiency is restricted by 0 ≤ η and η ≤ 1.",
+      "nonvacuity": "The standard coordinate vectors give admissible axes, and the all-no-click witness realizes compatibility at zero efficiency.",
+      "quantifiers": "The target universally binds two real three-dimensional vectors and a single shared real efficiency.",
+      "scope_and_credit": "The paper’s two projective qubit settings are retained. A unitary rotation and a possible relabeling of the second setting convert an arbitrary pair to Eq. (55).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first setting retains the same guessed labels at η = 0 even though its two click effects vanish.",
+      "clause": "guessed-subsets",
+      "conclusion": "The witnesses in the antecedent predict the conclusive sign at the first setting as required by case (d).",
+      "definitions": "Lean settings 0 and 1 stand for paper settings 1 and 2. Outcome labels 0, 1, and 2 denote plus, minus, and no click.",
+      "dependencies": "Definition 2 and Appendix B identify the guess tuple as (β, ∅) here, so a value of Fin 2 encodes the whole tuple.",
+      "hypotheses": "At setting 0 both signs belong to the guessed subset. At setting 1 the subset is empty. The no-click label lies outside both subsets.",
+      "nonvacuity": "The first guessed subset contains both possible guesses. An empty second subset corresponds to the fixed empty coordinate of each guess tuple.",
+      "quantifiers": "Each of the two settings has a specified subset of the three outcomes. The function G fixes both subsets throughout the claim.",
+      "scope_and_credit": "The guessed subsets are those of §IV.B case (d), with the first setting distinguished and all signs at that setting included.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At η = 0 only the no-click effect is the identity. At η = 1 both click effects are ideal and the no-click effect vanishes.",
+      "clause": "lossy-effects",
+      "conclusion": "The click effects are η times their signed projectors and the no-click effect is (1 − η) times the identity.",
+      "definitions": "With scalar argument 1, blochMatrix has diagonal entries (1 ± r_z)/2 and off-diagonal entries (r_x ∓ i r_y)/2. Applying it to r or −r gives the two projectors in Eq. (19).",
+      "dependencies": "The definition combines the detection model of Eq. (13) with the Pauli projectors of Eqs. (18)–(19) on complex two-by-two matrices.",
+      "hypotheses": "Unit norm makes the ideal signed effects projectors. The closed efficiency interval makes both the click and no-click weights nonnegative.",
+      "nonvacuity": "For a unit vector the two projectors are positive and sum to the identity, so the lossy effects form a POVM throughout the interval.",
+      "quantifiers": "The effects are defined for each of the three outcomes and each of the two settings using the same real efficiency.",
+      "scope_and_credit": "The paper’s sharp projective model with uniform loss is retained. The finite-visibility variation appears separately in §IV.C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite sums include all guesses and outcomes, including zero effects and the no-click outcome at either setting.",
+      "clause": "parent-and-marginals",
+      "conclusion": "These conditions establish the joint positivity, normalization, no-signaling, and consistency required of a partial parent.",
+      "definitions": "IsPOVM requires positivity of each E at a fixed setting and the identity sum over its guess–outcome pairs.",
+      "dependencies": "Definition 2 and Eqs. (9)–(10) give the operator identifications. Target lines 13–15 expand the POVM abbreviation.",
+      "hypotheses": "For each guess the outcome sum equals the same W at both settings. For each outcome and setting the guess sum recovers its lossy effect.",
+      "nonvacuity": "At zero efficiency, assigning the identity to the plus guess paired with no click at both settings satisfies these two marginal equations and normalization.",
+      "quantifiers": "One family E and one family W are existentially quantified. Their POVM and marginal conditions hold for every indicated finite index.",
+      "scope_and_credit": "The ordinary finite-matrix witness in the paper is represented with separate guess and outcome indices for the two-setting specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When G is empty, the star effect is zero. When both guessed click effects vanish, the first-setting star effect is also zero.",
+      "clause": "deterministic-clicks",
+      "conclusion": "The matching sign is precisely the remaining term of the sum over G, giving the delta relation of Eq. (11) in both directions of the definition.",
+      "definitions": "By the W marginal equation, subtracting the sum over the complement of G leaves the sum over G, so the star effect is positive.",
+      "dependencies": "Definition 2, Eq. (11), and Appendix B give the complement subtraction. Lines 27–31 implement it using a finite filter.",
+      "hypotheses": "At the first setting the other sign has zero effect for each guess. At the second setting the matching condition ranges over the empty set.",
+      "nonvacuity": "The all-no-click witness at zero efficiency satisfies the matching rule with both star effects zero for every guess.",
+      "quantifiers": "The star positivity clause holds for every guess and setting. The matching condition ranges over every outcome in the corresponding guessed subset.",
+      "scope_and_credit": "The README states the equivalent zero-mismatch rule in this setting. The paper’s full star-effect condition is explicit in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Collinear axes give the endpoint bound η ≤ 1, and orthogonal axes give η ≤ 2/3. Equality is included in the inequality.",
+      "clause": "necessity",
+      "conclusion": "The conclusion is η(2 + ‖r₁ × r₂‖) ≤ 2. The positive factor can be divided out to obtain the efficiency bound of Eq. (36).",
+      "definitions": "For unit axes the cross-product norm equals √(1 − (r₁ · r₂)²) and hence sin θ for θ = arccos |r₁ · r₂|.",
+      "dependencies": "The Lean norm is the Euclidean norm via WithLp.toLp 2. The angle form uses the usual real unit-vector identity and the strictly positive denominator.",
+      "hypotheses": "The hypotheses combine the unit-vector and efficiency restrictions with the existence of the partial-parent witness of Definition 2.",
+      "nonvacuity": "At zero efficiency the antecedent is realized, and at unit efficiency parallel or antiparallel projectors give compatible witnesses by outcome relabeling.",
+      "quantifiers": "The implication is asserted for every pair of unit Bloch vectors and every common efficiency in the closed unit interval.",
+      "scope_and_credit": "The authors establish sufficiency in Appendix D and report numerical tightness in §IV.B. The fixed TrureTuring result supplies the universal necessary implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ba4d747d1cf50526ac455cf80578ffeb23dbb3fb2cc8930b0ce87c059649d42",
+  "repository": "lean4human/L4H-20261210-063344-F610-lobo-balanzo-juando-pironio-eq36-tightness",
+  "reviewer_operation": "site-review-_7E9rj4_Re8kyctgcoOJ5mCu6lWT50lhndn-VDMEAqM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean account for both unit Bloch vectors, the entire closed efficiency interval, and the two guessed subsets. Equations (13) and (18)–(19) give the three effects. Definition 2, Eqs. (9)–(11), and Appendix B give all parent-POVM and marginal constraints. The compatibility implication in Eq. (36) is the numerical tightness direction of §IV.B case (d). The angle and cross-product forms agree for every pair of unoriented unit axes. Appendix D and the fixed upstream theorem establish the attribution of sufficiency and necessity respectively.",
+  "source_digest": "733e1278cbb0c41de96517f79d29594c1a34434cfd5f8c59e8b89769f5be0921",
+  "target_id": "proposition"
+}

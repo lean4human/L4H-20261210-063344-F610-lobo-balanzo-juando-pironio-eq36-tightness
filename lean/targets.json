@@ -24,6 +24,30 @@
           "value": "将这一必要条件与原文的充分条件合用，可以确定两个含损投影量子比特测量的精确效率阈值，其中第一个设置的点击符号由经典信息决定。"
         }
       },
+      "review": {
+        "boundary_cases": "The efficiency endpoints and both collinear and perpendicular axes are included. The cross-product formula handles zero angle and a right angle with upper bounds of one and two thirds.",
+        "correspondence": {
+          "conclusion": "G-joint measurability forces η(2 + ‖r₁ × r₂‖) ≤ 2. Since the denominator 2 + sin θ is positive, this is precisely the necessary upper bound in Eq. (36).",
+          "correspondence": "Lean uses zero-based finite indices and complex two-by-two effects. The paper’s guess tuple (β, ∅) is represented by β. The star effect is the sum of guessed pieces by the common marginal equation. Unitary rotation and a sign relabeling at setting two give the paper’s acute-angle normalization.",
+          "definitions": "Equations (13) and (18)–(19) give the lossy Pauli effects. Definition 2 and Eqs. (9)–(11) give the positive partial parent, its two marginals, and the deterministic guessed-outcome rule.",
+          "hypotheses": "There are two unit Bloch vectors and one real efficiency in the closed unit interval. The witness has both conclusive signs guessed at the first setting and an empty guessed subset at the second.",
+          "reviewer": "site-review-_7E9rj4_Re8kyctgcoOJ5mCu6lWT50lhndn-VDMEAqM",
+          "scope": "The original numerical tightness in case (d) for two settings is the source of this necessity question. Appendix D gives the sufficient construction. The fixed TrureTuring declaration supplies the analytic necessity result for the frozen scope.",
+          "source_statement": "Section IV.B case (d), Eq. (36) and the numerical paragraph on p. 8 give the two-setting efficiency threshold whose necessity is asked in the frozen README."
+        },
+        "dependencies": "The target uses Mathlib. The cited proof depends on the fixed TrureTuring module LossyQubitPartialJMTightness. The site checks elaboration and the topic repository CI checks the cited proof against the registered target.",
+        "domains": "The axes lie in the real three-dimensional Euclidean unit sphere. The witness consists of finite families of positive semidefinite complex two-by-two matrices with two guesses and three outcomes per setting.",
+        "evidence": {
+          "audit_sha256": "2238deb6f15b67a2df388fb07c9e4152b2a46d22b13ec30608273040780f8185",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7ba4d747d1cf50526ac455cf80578ffeb23dbb3fb2cc8930b0ce87c059649d42"
+        },
+        "nonvacuity": "At η = 0 take the identity in the plus-guess no-click effect at both settings and zero in the other effects. Set W plus to the identity and W minus to zero.",
+        "preparer": "site-publication-cba7b9b79b430013d1f9d85bffd10a8e731decad",
+        "reviewer": "site-review-_7E9rj4_Re8kyctgcoOJ5mCu6lWT50lhndn-VDMEAqM",
+        "source_sha256": "733e1278cbb0c41de96517f79d29594c1a34434cfd5f8c59e8b89769f5be0921",
+        "target_digest": "22d0885392f8151669f3ac0ba73560e5efd7344a9e1cc9001dc6488900608fd8"
+      },
       "source": {
         "authors": [
           "Edwin Peter Lobo",
@@ -36,7 +60,7 @@
         "revision": "cba7b9b79b430013d1f9d85bffd10a8e731decad",
         "sha256": "733e1278cbb0c41de96517f79d29594c1a34434cfd5f8c59e8b89769f5be0921"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22d0885392f8151669f3ac0ba73560e5efd7344a9e1cc9001dc6488900608fd8"
     }
   }
