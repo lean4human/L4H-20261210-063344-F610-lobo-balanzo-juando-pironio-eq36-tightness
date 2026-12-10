@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063344-F610-lobo-balanzo-juando-pironio-eq36-tightness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider two lossy projective qubit measurements with unit Bloch vectors $r_1,r_2\\in\\mathbb{R}^3$ and common detection efficiency $\\eta\\in[0,1]$. Set $G_1=\\{+,-\\}$ and $G_2=\\varnothing$. If these measurements are $G$-jointly measurable, must\n$$\n\\eta\\bigl(2+\\lVert r_1\\times r_2\\rVert\\bigr)\\le 2\n$$\nhold for every such pair and efficiency?\n\nIn terms of the angle $\\theta=\\arccos\\lvert r_1\\cdot r_2\\rvert$ between the unoriented Bloch axes, this is the necessity of the efficiency bound $\\eta\\le 2/(2+\\sin\\theta)$ in Eq. (36).",
+          "title": "Tightness of the lossy-qubit partial joint-measurability bound (Lobo–Balanzó-Juandó–Pironio, Eq. (36))",
+          "value": "Together with the paper’s sufficient bound, this implication determines the exact efficiency threshold for two lossy projective qubit measurements when the click sign of the first setting is classically determined."
+        },
+        "zh": {
+          "statement": "考虑两个含损投影量子比特测量，其 Bloch 向量 $r_1,r_2\\in\\mathbb{R}^3$ 均为单位向量，共同的探测效率为 $\\eta\\in[0,1]$。取 $G_1=\\{+,-\\}$、$G_2=\\varnothing$。如果这两个测量是 $G$-联合可测的，是否对所有这样的向量和效率都有\n$$\n\\eta\\bigl(2+\\lVert r_1\\times r_2\\rVert\\bigr)\\le 2\n$$\n成立？\n\n若以 $\\theta=\\arccos\\lvert r_1\\cdot r_2\\rvert$ 表示两条无向 Bloch 轴的夹角，这就是问公式（36）的效率界 $\\eta\\le 2/(2+\\sin\\theta)$ 是否必要。",
+          "title": "含损量子比特部分联合可测性界的紧性（Lobo–Balanzó-Juandó–Pironio，公式（36））",
+          "value": "将这一必要条件与原文的充分条件合用，可以确定两个含损投影量子比特测量的精确效率阈值，其中第一个设置的点击符号由经典信息决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Edwin Peter Lobo",
+          "Maria Balanzó-Juandó",
+          "Stefano Pironio"
+        ],
+        "locator": "§IV.B, case (d), p. 8 (PDF p. 8), Eq. (36) and the following paragraph reporting numerical tightness up to machine precision.",
+        "path": "README.md",
+        "prior_credit": "Lobo, Balanzó-Juandó, and Pironio prove that Eq. (36) is sufficient and report numerical evidence for necessity. The fixed TrureTuring theorem LossyQubitPartialJMTightness.result proves necessity for every pair of unit Bloch vectors and every efficiency in the stated interval.",
+        "revision": "cba7b9b79b430013d1f9d85bffd10a8e731decad",
+        "sha256": "733e1278cbb0c41de96517f79d29594c1a34434cfd5f8c59e8b89769f5be0921"
+      },
+      "state": "preparing",
+      "target_digest": "22d0885392f8151669f3ac0ba73560e5efd7344a9e1cc9001dc6488900608fd8"
+    }
+  }
 }
